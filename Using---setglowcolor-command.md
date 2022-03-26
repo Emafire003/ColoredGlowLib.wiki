@@ -1,7 +1,7 @@
 # Setglowcolor command
 With this command you can set an entity's color to an RGB value, express in hexadecimal value (aka a string of RRGGBB). You can use color pickers to chose the color you want, like [this one](https://coolors.co) for example. Anyway, this is the syntax of the command:
 
-/setglowcolor <target> <color>
+#### `/setglowcolor <target> <color>`
 
 The `target` parameter is the entity you want to target, so `@p`, `Emafire003`, the `uuid` of the entity in front of you etc. It is not recommended to use `@e`, `@a` and similar stuff that targets a lot of entities since I will implement a command to set a color for each type of entity that will perform better. If you want you can use it anyway, for ~100ish entities it should run just fine, maybe even a lot more but I'm not even going to test it.
 
