@@ -7,7 +7,16 @@ ColoredGlowLib.setColorToEntityType(EntityType type, Color color);
 
 The `type` argument is **EntityType** such as **`EntityType.FOX`** or **`EntityType.COW`**, and the color is the usual `Color` object provided by this lib.
 
-In this case you don't need to check if the mod is ready to accept values or not, since they get stored in the HasMaps & Lists at the start, and if they contain anything, the stuff loaded from the file is simply going to be added to the map. (and now that i think about it i can probably optimize it a bit). 
+## Setting an EntityType 's color to rainbow
+If you instead want a piglin to dance in rainbow, simply call:
+
+```java
+ColoredGlowLib.setRainbowColorToEntityType(EntityType type, boolean enabled);
+```
+The `type` argument is the same as before (in this case, **`EntityType.PIGLIN`**) and the `enabled` bit needs to be set to true. (If you want to disable it instead set it to false. Strange huh? Doctor strange.)
+
+###### Do i need to check if the mod is ready? Nop.
+In this case _(not only the rainbow bit)_ you don't need to check if the mod is ready to accept values or not, since they get stored in the HasMaps & Lists at the start, and if they contain anything, the stuff loaded from the file is simply going to be added to the map. (and now that i think about it i can probably optimize it a bit). 
 
 Although if you want to send & save the data right away, you have to check if the mod is ready (`ColoredGlowLib.isReady()`) (or if the server has finished loading, it's the same thing). Since you know, it's kinda of hard for the server to send a packet to the clients if the server itself is not fully up yet.
 
@@ -23,6 +32,15 @@ The `entity` argument is an Entity that you will need to provide. For example, y
 ```java
 ChickenEntity chick;
 ```
- Ok, that's the thing to put inside the method. Any entity will do, even if it can't technicly glow. The `color` is the usual `Color` object provided by this lib.
+Ok, that's the thing to put inside the method. Any entity will do, even if it can't technicly glow. The `color` is the usual `Color` object provided by this lib.
 
+## Setting an Entity 's color to rainbow
+If you instead want a single piglin to dance in rainbow, simply call:
+
+```java
+ColoredGlowLib.setRainbowColorToEntity(Entity entity, boolean enabled);
+```
+The `entity` argument is the same as before (in this case, a piglin) and the `enabled` bit needs to be set to true. (If you want to disable it instead set it to false. Strange huh? Doctor strange.)
+
+###### Do i need to check if the mod is ready? Nop.
 As seen before, no need to check if the mod is ready unless you have to update the data right away.
