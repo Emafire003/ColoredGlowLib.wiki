@@ -1,8 +1,28 @@
 # Setting a custom color for an EntityType
 If you want a certain type of entities, such as Foxes or Cows, to have a custom color all you have to is simply call
 
-`ColoredGlowLib.setColorToEntityType(EntityType type, Color color)`
+```java
+ColoredGlowLib.setColorToEntityType(EntityType type, Color color);
+```
 
-The `type` argument is **EntityType** such as `EntityType.FOX` or `EntityType.COW`, and the color is the usual Color object provided by this lib.
+The `type` argument is **EntityType** such as **`EntityType.FOX`** or **`EntityType.COW`**, and the color is the usual `Color` object provided by this lib.
 
-Yes, WIP
+In this case you don't need to check if the mod is ready to accept values or not, since they get stored in the HasMaps & Lists at the start, and if they contain anything, the stuff loaded from the file is simply going to be added to the map. (and now that i think about it i can probably optimize it a bit). 
+
+Although if you want to send & save the data right away, you have to check if the mod is ready (`ColoredGlowLib.isReady()`) (or if the server has finished loading, it's the same thing). Since you know, it's kinda of hard for the server to send a packet to the clients if the server itself is not fully up yet.
+
+# Setting a custom color for an Entity
+It's exactly the same as with an EntityType, but you remove the "Type". 
+To get an entity to glow a specific color, you just have to call 
+
+```java
+ColoredGlowLib.setColorToEntity(Entity entity, Color color);
+```
+
+The `entity` argument is an Entity that you will need to provide. For example, you spawned a chicken and you have the variable 
+```java
+ChickenEntity chick;
+```
+ Ok, that's the thing to put inside the method. Any entity will do, even if it can't technicly glow. The `color` is the usual `Color` object provided by this lib.
+
+As seen before, no need to check if the mod is ready unless you have to update the data right away.
