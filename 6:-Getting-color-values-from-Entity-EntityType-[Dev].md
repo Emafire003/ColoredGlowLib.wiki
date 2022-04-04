@@ -35,3 +35,8 @@ ColoredGlowLibClient.getRainbowChangingColor();
 These instead return a boolean value, true if they are glowing rainbow, false if they aren't.
 
 You can also check for other stuff such as:
+| Method | What it does |
+|----|---------------|
+| #getPerEntityTypeColor(boolean b) | If false, disables checking for a Color specific to an EntityType | 
+| #getPerEntityColor(boolean b) | If false, disables checking for a Color specific to an Entity |
+| #getOverrideTeamColors(boolean b) |Set this to true to override the default minecraft team colors even if the entity is in a team(deafult false) |
