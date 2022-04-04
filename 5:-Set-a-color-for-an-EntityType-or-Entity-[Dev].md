@@ -44,3 +44,18 @@ The `entity` argument is the same as before (in this case, a piglin) and the `en
 
 ###### Do i need to check if the mod is ready? Nop.
 As seen before, no need to check if the mod is ready unless you have to update the data right away.
+
+## Removing a color from an Entity/EntityType
+This is as simple as it can get, just use:
+```java
+ColoredGlowLib.removeColor(Entity entity);
+or
+ColoredGlowLib.removeColor(EntityType type);
+```
+Just supply the method with the entity/entitytype you want to be back to default color (aka, white) and that's it. This will remove both the "normal" color and the rainbow one. If you want to remove only the "normal" color:
+```java
+ColoredGlowLib.removeColorFromEntity(Entity entity);
+or
+ColoredGlowLib.removeColorFromEntityType(EntityType type);
+```
+To remove the rainbow color, just set it to false as seen before.
