@@ -7,6 +7,8 @@ ColoredGlowLib.method();
 ``` 
 to enable/disable/set something, and when you need to provide a color you will use a `new Color(red, green, blue)` or a `Color.translate#something#` or ```Color.getWhiteColor();``` or similar stuff. The best way to learn what are the features of every class is just adding the library to you project and let the autocomplete function of your IDE show you all the methods you can use. Or you could read the javadocs by opening the sourcecode and looking at the stuff you need.
 
+Remember, it's better to check if you are on the server thread or not before calling these methods! (`!world.isClient`)
+
 ### Updating data for the clients
 After you have set the color to an entity, entitytype, in general or whatever you have to send the updated information to the clients (or the client if run in singleplayer). Generally you can send the packets to the player, by doing so:
 
