@@ -1,7 +1,15 @@
 # Installation
 
 ### Normal Player / Modpack dev
+#### Fabric
 If you are a player and you want to install this mod to change the color of the Glowing effect on your own, just download the mod from [Modrinth](https://modrinth.com/mod/coloredglowlib/versions) or [CurseForge](curseforge.com/minecraft/mc-mods/coloredglowlib/files) and drop it in your `mods` along with [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api). Nothing more. (Your `/mods/` folder is inside `%appdata%` --> `.minecraft/` as you may know)
+
+MAKE SURE TO DOWNLOAD THE **FABRIC** VERSION OF THE MOD!
+
+#### Forge
+If you are a player and you want to install this mod to change the color of the Glowing effect on your own, just download the mod from [Modrinth](https://modrinth.com/mod/coloredglowlib/versions) or [CurseForge](curseforge.com/minecraft/mc-mods/coloredglowlib/files) and drop it in your `mods`. Nothing more. (Your `/mods/` folder is inside `%appdata%` --> `.minecraft/` as you may know)
+
+MAKE SURE TO DOWNLOAD THE **FORGE** VERSION OF THE MOD!
 
 #### Where to use what (Server managers)
 To make this mod work on a server you will need to put the file both on the server and client. The server part is the one that is going to interact with other mods, while the client one is just going to render the values it gets from the server.
