@@ -21,11 +21,11 @@ The `color` parameter is a hexadecimal color code (like `ff85ab`, `750711`, `abc
 
 **Example:**
 
-`/setglowcolor minecraft:polar_bear 1fb19e`
+`/cgl setglowcolor minecraft:polar_bear 1fb19e`
 
 or
 
-`/setglowcolor Notch F31`
+`/cgl setglowcolor Notch F31`
 
 ![polaro bearo](https://user-images.githubusercontent.com/29462910/160243825-378adc0c-f405-4a96-9c00-c22c2414c492.png)
 
