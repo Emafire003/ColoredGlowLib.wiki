@@ -2,15 +2,21 @@
 This is the most basic thing you can do with ColoredGlowLib, and possibily the one you are going to use the least. You just have to call:
 
 ```java
-ColoredGlowLib.setColor(Color color);
+coloredGlowLibInstance.setColor(Color color);
 ```
 
 and supply the method with what is asking you, aka a Color object. As seen before, you can use a new instance of a Color, `new Color(r,g,b)`, and use an RGB value, or you can use an HEX value by calling `Color.translateFromHEX(String hex_color)`. You can also use color values (the ones that represnt a color value in a single integer) by using `Color.translateFromColorValue(int colorvalues)`. There is quite a bit of stuff you can use yes.
 
+(UPDATE: Remember that you now have to get an instance of the ColoredGlowLib class, by doing 
+`
+ColoredGlowLib coloredGlowLibInstance = ColoredGlowLibMod.getLib();
+`
+)
+
 If you want every entity to glow rainbow, you have to instead use:
 
 ```java
-ColoredGlowLibsetRainbowChangingColor(boolean b);
+coloredGlowLibInstance.setRainbowChangingColor(boolean b);
 ```
 
 ## Enable/Disable some features
