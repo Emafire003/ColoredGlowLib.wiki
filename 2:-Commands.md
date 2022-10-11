@@ -17,6 +17,9 @@ The `target` parameter is the entity you want to target, so `@p`, `Emafire003`, 
 The `entitytype` parameter is the type entity you want to target, a bit like in /summon command, so `minecraft:cow`, `minecraft:armor_stand`, `minecraft:parrot` etc. 
 It is not recommended to use `@e`, `@a` and similar stuff that targets a lot of entities since it could casue lag, so use the entitytype parameter instead please. If you want you can use it anyway, for ~100/500ish entities it should run just fine, maybe even a lot more but I'm not even going to test it.
 
+You can also set the default color (if an entity does not have a color assigned to itself or its entitytype, it will glow this color) using:
+#### `/cgl setglowcolor default <color>`
+
 The `color` parameter is a hexadecimal color code (like `ff85ab`, `750711`, `abc`, `123`, `a7e` etc.). You have to write it without the `'#'` since minecraft interprets it as a beginning of a tag or something (which is not what it should be doing in this case). In alternative you can provide the word `rainbow` that will make the entity glow, you guessed it, rainbow (surprise suprise, there is another way to get an entity glowing rainbow, try to find it your self :D)
 
 **Example:**
