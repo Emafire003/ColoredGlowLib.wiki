@@ -17,6 +17,7 @@ To make this mod work on a server you will need to put the file both on the serv
 ### Developer
 If you want to use this mod in your project you can use the maven repository provided by Modrinth, like so. 
 
+#### Fabric/Quilt
 Insert this into your `build.gradle`
 ```gradle
 repositories {
@@ -33,6 +34,25 @@ dependencies {
     modImplementation "maven.modrinth:coloredglowlib:<version>"
 }
 ```
+
+#### Forge
+Insert this into your `build.gradle`
+```gradle
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+dependencies {
+    implementation "maven.modrinth:coloredglowlib:<version>+forge"
+}
+```
+
 You have to change `<version>` to the version of the mod you want to use, generally you should use the latest one. You can check the [versions page](https://modrinth.com/mod/coloredglowlib/versions) on Modrinth to get the version number to use.
 
 You could also put `include "maven.modrinth:coloredglowlib:<version>"` under the `modImplementation` to bundle this lib with you mod (Jar-in-Jar dependency) but it's not recommended yet, since haven't tested it yet.
