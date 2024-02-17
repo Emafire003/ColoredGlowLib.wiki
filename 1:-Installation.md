@@ -35,6 +35,8 @@ dependencies {
 }
 ```
 
+Add `+nocca` to the version if you are already using CardinalComponentsAPI in your mod to have a smaller size file. The modules need by CGL are base,entity and scoreboard.
+
 #### Forge
 Insert this into your `build.gradle`
 ```gradle
