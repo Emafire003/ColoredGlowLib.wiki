@@ -57,4 +57,4 @@ dependencies {
 
 You have to change `<version>` to the version of the mod you want to use, generally you should use the latest one. You can check the [versions page](https://modrinth.com/mod/coloredglowlib/versions) on Modrinth to get the version number to use.
 
-You could also put `include "maven.modrinth:coloredglowlib:<version>"` under the `modImplementation` to bundle this lib with you mod (Jar-in-Jar dependency) but it's not recommended yet, since haven't tested it yet.
+You could also put `include "maven.modrinth:coloredglowlib:<version>"` under the `modImplementation` to bundle this lib with you mod (Jar-in-Jar dependency).
