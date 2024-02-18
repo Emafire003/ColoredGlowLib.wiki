@@ -1,39 +1,32 @@
+*Valid for version 3.0.0 and upwards*
+
 ## Introduction
-You are most likely going to use only a two classes from this library, the main one, `ColoredGlowLib` and `Color`. The first one is an object that contains all the methods to set the various colors to entities, entitytypes, to updated the data on the client ecc. The other one is the class that, no surprise here, is the one that reperesents the colors used in this mod. (I couldn't use java.awt beacuse it's not supported on some devices).
+The first thing you will wan't to do is get an instance of the API. This is possibile **only after the server has started**, otherwise you will get a null. 
 
-In general, you will be using 
+To get the API instance you can use:
 ```java
-ColoredGlowLib my_instance = ColoredGlowLibMod.getLib();
-my_instance.method();
+ColoredGlowLibAPI cgl = ColoredGlowLibMod.getAPI();
 ``` 
-or even
+or an alias like .getLib() or .getColoredGlowLib()
 
-```java
-ColoredGlowLibMod.getLib().method();
-``` 
+After this, most of the information is in the javadocs, so you can use those. 
 
-to enable/disable/set something, and when you need to provide a color you will use a `new Color(red, green, blue)` or a `Color.translate#something#` or ```Color.getWhiteColor();``` or similar stuff. The best way to learn what are the features of every class is just adding the library to you project and let the autocomplete function of your IDE show you all the methods you can use. Or you could read the javadocs by opening the sourcecode and looking at the stuff you need.
+## Managing colors
+The colors that the methods require are String objects, and can be either an RGB hex string, "rainbow", "random", or a custom color animation's name added via datapack. 
+If you want to use RGB values, there is the ColorUtils class which can handle conversions and checks to see if a given something is actually a color or not.
 
-Remember, it's better to check if you are on the server thread or not before calling these methods! (`!world.isClient`)
+## Some of the methods
+Most likely you will be using the `#setColor(target, color)` method, which is valid both for EntityTypes and Entities. The color is a String as described above. To set a global/default color, use `#setDefaultColor(color)` or `#setGlobalColor(color)` (they do the same thing). You can also find methods that let you set a rainbow or random color directly, like `#setRainbowColor(target)`
 
-The library is now an object, to make it easier for it to be an optional dependency. If the mod is present you use your own instance, if it's not you simply don't event create it to begin with.
+To get the color of a target, simply do the same thing as above, but using .getColor
 
-### Updating data for the clients
-After you have set the color to an entity, entitytype, in general or whatever you have to send the updated information to the clients (or the client if run in singleplayer). Generally you can send the packets to the player, by doing so:
+To remove or clear a color you can use `#clearColor(target, useDefault)` where target is again an Entity or EntityType, and *useDefault* if set to true will not reset the target's color back to white but to the color used as a default/global color.
+To clear the global color use `#clearDefaultColor()`.
 
-```java
-coloredGlowLibInstance.sendDataPacketsToPlayers(MinecraftServer server);
-```
+You can also manage the settings of `overrideTeamColor`, `typeOverEntity`, `globalOverEverything` etc, with the getters and setters as explained in the javadoc.
 
-As you can see, you need to supply the server object in which the mod is run on. If you have a way to get it, great use that, otherwise after the mod has finished loading the data on serverside (in singleplayer, when the world finished loading) you can use `ColoredGlowLib.getServer()`. 
-To check if the mod is ready, use `ColoredGlowLib.isReady()`, which returns true if it is, and false if it hasn't finished yet. 
+There also are some methods that let you check if a target has a custom color or not.
 
-The other way you can update the data for the client, is by calling the method:
+### Note on synching with clients
+The synching is done automaticly by the API everytime you use the methods. This is done by using CardinalComponentsAPI NBT synching feature
 
-```java
-coloredGlowLibInstance.updateData(MinecraftServer server);
-```
-
-Which also saves the data permanetly on the file and optimizes it (removes any "#ffffff" values, which are useless). This operation is done every 10 seconds automaticly (10 seconds, not 10 ticks!). Good, this is basicly all you need to know to get started.
-
-I will add a page describing at least the `Color` class, maybe
