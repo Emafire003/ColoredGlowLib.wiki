@@ -34,3 +34,19 @@ or an alias like .getLib() or .getColoredGlowLib()
 
 After this, most of the information is in the javadocs, so you can use those.
 
+Example on how to get the instance:
+
+```java
+private static ColoredGlowLibAPI coloredGlowLib;
+    
+public static void registerCGL(){
+    ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+        coloredGlowLib = ColoredGlowLibMod.getColoredGlowLib();
+    });
+}
+``` 
+
+Then in your mod initializer: 
+```java
+#registerCGL()
+``` 
