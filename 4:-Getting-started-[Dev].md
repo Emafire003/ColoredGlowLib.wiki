@@ -23,6 +23,22 @@ dependencies {
 
 Add `+nocca` to the version if you are already using CardinalComponentsAPI in your mod to have a smaller size file. The modules need by CGL are base,entity and scoreboard.
 
+**NOTE** there currently is a f***ing annoying bug that I can't seem to fix, requiring you to add CardinalComponentsAPI to your project as well, and you can do that by adding these as dependencies:
+```gradle
+repositories {
+    maven {
+        name = "Ladysnake Mods"
+        url = 'https://maven.ladysnake.org/releases'
+    }
+}
+
+dependencies {
+    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.4.0")
+	modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.4.0")
+	modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-scoreboard:5.4.0")
+}
+```
+
 ## Introduction
 The first thing you will wan't to do is get an instance of the API. This is possibile **only after the server has started**, otherwise you will get a null. 
 
