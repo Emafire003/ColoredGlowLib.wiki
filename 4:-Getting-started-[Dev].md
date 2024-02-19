@@ -34,8 +34,8 @@ repositories {
 
 dependencies {
     modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.4.0")
-	modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.4.0")
-	modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-scoreboard:5.4.0")
+    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.4.0")
+    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-scoreboard:5.4.0")
 }
 ```
 
