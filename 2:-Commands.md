@@ -15,12 +15,12 @@ If you are using a permissions mod you can give acces to all of this commands us
 
 With this command you can set an entity's color to an RGB value, express in hexadecimal value (aka a string of RRGGBB). You can use color pickers to chose the color you want, like [this one](https://coolors.co) for example. Anyway, this is the syntax of the command:
 
-- `/cgl setglowcolor <target> <color>`
+- `/cgl setglowcolor <target> <color> [visibleOnlyToPlayer]`
 
 The `target` parameter is the entity you want to target, so `@p`, `Emafire003`, the `uuid` of the entity in front of you etc. 
 It is also availbale for Entity Types, aka the type entity you want to target, a bit like in the /summon command, so something like `minecraft:cow`, `minecraft:armor_stand`, `minecraft:parrot` etc. 
 You can also use *default* as target, this will be used as the default color for entities and entity types that don't have a custom color already set.
-
+The optional parameter `visibleOnlyToPlayer` is the only player who will see the color applied to that specific entity. It currently only supports entity-specific colors, and is available from version 3.2.0 of the mod.
 
 The `color` parameter is a hexadecimal string color code (like `ff85ab`, `750711`, `abc`, `123`, `a7e` etc.). You have to write it without the `'#'` since minecraft interprets it as a beginning of a tag or something (which is not what it should be doing in this case). In alternative you can provide the word `rainbow` that will make the entity glow, you guessed it, rainbow. 
 
