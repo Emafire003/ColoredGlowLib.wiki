@@ -4,6 +4,7 @@ If you want to use RGB values, there is the ColorUtils class which can handle co
 
 ## Some of the methods
 Most likely you will be using the `#setColor(target, color)` method, which is valid both for EntityTypes and Entities. The color is a String as described above. To set a global/default color, use `#setDefaultColor(color)` or `#setGlobalColor(color)` (they do the same thing). You can also find methods that let you set a rainbow or random color directly, like `#setRainbowColor(target)`
+From version 3.2.0, you can also use `#setColorFor(target, color, colorViewer)` where only the specified player will be able to see that custom color on an entity. 
 
 To get the color of a target, simply do the same thing as above, but using .getColor
 
